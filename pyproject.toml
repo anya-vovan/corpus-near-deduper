@@ -1,0 +1,9 @@
+[project]
+name = "corpus-near-deduper"
+version = "0.1.0"
+description = "Near-duplicate paragraph filter for local text corpora."
+requires-python = ">=3.10"
+authors = [{ name = "T. Morales" }]
+
+[project.scripts]
+corpusdedupe = "corpusdedupe.cli:main"
