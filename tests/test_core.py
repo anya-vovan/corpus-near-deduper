@@ -44,6 +44,13 @@ class CoreTest(unittest.TestCase):
         self.assertEqual(len(rows), 4)
         self.assertEqual(rows[0]['path'], 'a.txt')
 
+    def test_csv_without_header(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'rows.csv').write_text('foo bar\nfoo bar\n', encoding='utf-8')
+            rows = load_paragraphs(root)
+        self.assertEqual(len(rows), 2)
+
     def test_cache_round_trip(self):
         with tempfile.TemporaryDirectory() as tmp:
             cache = ShingleCache(Path(tmp) / 'cache.sqlite')
